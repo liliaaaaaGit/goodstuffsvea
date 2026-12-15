@@ -98,7 +98,7 @@ function Themes({ kind, notes, names, uid }: { kind: Kind; notes: Note[]; uid: s
               <button type="button" aria-expanded={open === id} onClick={() => setOpen(open === id ? null : id)}>
                 <span className="theme-name"><span aria-hidden>{t.icon}</span>{t.label}</span>
                 <span className="theme-count">{list.length}</span>
-                <span className="theme-marks" aria-hidden>{list.map((n) => <i key={n.id} data-color={t.color} />)}</span>
+                <span className="theme-marks" aria-hidden>{list.map((n) => <i key={n.id} />)}</span>
               </button>
               {open === id && (
                 <ul className="theme-notes">{list.map((n) => (

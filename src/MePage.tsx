@@ -27,7 +27,7 @@ export function MePage({ uid, me, reload }: { uid: string; me: Me; reload: () =>
         {me.group ? (
           <>
             <ul className="members">{me.members.map((m) => (
-              <li key={m.id} data-color={m.color}><span aria-hidden>{m.figure}</span>{m.id === uid ? 'Du' : m.name}
+              <li key={m.id}><span className="badge" data-color={m.color} aria-hidden>{m.figure}</span>{m.id === uid ? 'Du' : m.name}
                 {owner && m.id !== uid && <Confirm label="Entfernen" question={`${m.name} aus der Straße entfernen? Danach gilt ein neuer Einladungslink.`}
                   action="Entfernen" onConfirm={async () => { await removeMember(m.id); await reload() }} />}</li>))}</ul>
             <InviteButton group={me.group} />

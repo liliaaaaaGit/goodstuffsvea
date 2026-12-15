@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { comment, deleteComment, explain, react, type Note, type Profile, type ReactionKind } from './db'
-import { tagOf } from './tags'
 import { Btn, toast } from './ui'
 
 const reactions: Record<ReactionKind, { button: string; said: string }> = {
@@ -19,9 +18,9 @@ export function Room({ person, notes, uid, people, onChange, onEdit, inGroup }: 
 }) {
   const own = person.id === uid
   return (
-    <section className="room" data-color={person.color} id={'room-' + person.id}>
+    <section className="room" id={'room-' + person.id}>
       <header>
-        <h2><span aria-hidden>{person.figure}</span>{own ? 'Du' : person.name}</h2>
+        <h2><span className="badge" data-color={person.color} aria-hidden>{person.figure}</span>{own ? 'Du' : person.name}</h2>
         {onEdit && <Btn look="text" onClick={onEdit}>Bearbeiten</Btn>}
       </header>
       {notes.map((n) => <Moment key={n.id} n={n} uid={uid} own={own} people={people} onChange={onChange} inGroup={inGroup} />)}
@@ -51,7 +50,6 @@ function Moment({ n, uid, own, people, onChange, inGroup }: {
   }
   return (
     <article className={`moment moment-${n.kind}`}>
-      <span className="moment-icon" aria-hidden>{tagOf(n.kind, n.tag).icon}</span>
       <div className="moment-body">
         {n.kind === 'grow' && <p className="moment-kind">Fürs nächste Mal</p>}
         <p className="moment-text">{n.text}</p>

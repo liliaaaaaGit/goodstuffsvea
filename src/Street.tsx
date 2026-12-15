@@ -29,13 +29,13 @@ export function House({ r, shape, label }: { r: Resident; shape: number; label?:
 
 /** Die Straße: ein Haus pro Person. Wer heute geschrieben hat, hat Licht an. */
 export function Street({ residents, me, onPick }: { residents: Resident[]; me?: string; onPick?: (id: string) => void }) {
-  const perRow = residents.length <= 5 ? 5 : Math.min(6, Math.ceil(residents.length / 2))
+  const perRow = residents.length <= 7 ? 7 : 6
   const rows: Resident[][] = []
   for (let i = 0; i < residents.length; i += perRow) rows.push(residents.slice(i, i + perRow))
   return (
     <div className="street">
       {rows.reverse().map((row, i) => (
-        <div className="street-row" key={i} style={{ '--n': Math.max(row.length, rows.length > 1 ? perRow : 3) } as React.CSSProperties}>
+        <div className="street-row" key={i} style={{ '--n': Math.max(row.length, rows.length > 1 ? perRow : 5) } as React.CSSProperties}>
           {row.map((r) => {
             const shape = residents.indexOf(r)
             return onPick ? (
