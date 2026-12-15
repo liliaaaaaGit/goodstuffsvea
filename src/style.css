@@ -197,5 +197,5 @@ legend { font-weight: 600; font-size: 15px; padding: 0 0 6px; }
 /* Ab sechs Leuten gibt es eine zweite Reihe auf einem Hügel dahinter */
 .street-row { position: relative; }
 .street-row:not(:last-child)::before { content: ''; position: absolute; z-index: -1; inset: auto -14px 0; height: 19px; background: color-mix(in oklab, var(--grass) 72%, var(--sky-b)); }
-.street-row:not(:last-child)::after { content: ''; position: absolute; z-index: -1; inset: 100% -14px auto; height: 80px; background: linear-gradient(color-mix(in oklab, var(--grass) 72%, var(--sky-b)), var(--grass)); }
+.street-row:not(:last-child)::after { content: ''; position: absolute; z-index: -1; inset: 100% -14px auto; height: 300px; background: linear-gradient(color-mix(in oklab, var(--grass) 72%, var(--sky-b)), var(--grass)); }
 .street-row + .street-row { margin-top: 0; }
