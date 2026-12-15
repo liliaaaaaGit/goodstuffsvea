@@ -11,7 +11,7 @@ export const getNight = () => (recall('night') as Night | null) ?? 'off'
 export function applyNight(n: Night = getNight()) {
   const dark = n === 'on' || (n === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)
   document.documentElement.dataset.night = String(dark)
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#1f1740' : '#dcd5f0')
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#171b3d' : '#c8dcf9')
 }
 
 /** Einladungscode aus dem Link holen und bis nach der Anmeldung merken. */

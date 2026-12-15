@@ -3,7 +3,7 @@ import { colors, figures } from './tags'
 import { House } from './Street'
 
 export type ProfileDraft = { name: string; figure: string; color: Color }
-const colorNames: Record<Color, string> = { rose: 'Rosa', peach: 'Pfirsich', butter: 'Butter', mint: 'Mint', sky: 'Himmel', lilac: 'Flieder' }
+const colorNames: Record<Color, string> = { rose: 'Rosa', peach: 'Orchidee', butter: 'Veilchen', mint: 'Eisblau', sky: 'Himmel', lilac: 'Flieder' }
 
 export function ProfileForm({ value, onChange }: { value: ProfileDraft; onChange: (p: ProfileDraft) => void }) {
   const set = (p: Partial<ProfileDraft>) => onChange({ ...value, ...p })
